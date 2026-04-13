@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funciones Multivariadas - Cartilla Didáctica</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d5a8c;
+            --accent: #f56565;
+            --success: #48bb78;
+            --warning: #ed8936;
+            --bg-light: #f7fafc;
+            --bg-dark: #1a202c;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px 0 rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px 0 rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 80px;
+            z-index: 99;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav button {
+            background: var(--bg-light);
+            border: 2px solid var(--border);
+            color: var(--text-dark);
+            padding: 0.7rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        nav button:hover, nav button.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* CONTENT SECTIONS */
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-md);
+            border-left: 5px solid var(--primary);
+        }
+
+        .card.accent {
+            border-left-color: var(--accent);
+        }
+
+        .card.success {
+            border-left-color: var(--success);
+        }
+
+        .card.warning {
+            border-left-color: var(--warning);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        h3 {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        h4 {
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        .icon {
+            font-size: 1.5rem;
+        }
+
+        /* MATH CONTENT */
+        .formula {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .example-box {
+            background: #e0f4ff;
+            border-left: 4px solid #0284c7;
+            padding: 1.2rem;
+            margin: 1rem 0;
+            border-radius: 6px;
+        }
+
+        .example-box strong {
+            color: #0284c7;
+        }
+
+        /* EXERCISE SECTION */
+        .exercise {
+            background: #fff5f5;
+            border: 2px dashed var(--accent);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .exercise h4 {
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .exercise-statement {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .solution-space {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            padding: 1rem;
+            min-height: 120px;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .solution-space::before {
+            content: "Tu solución aquí...";
+            color: #cbd5e0;
+        }
+
+        .solution-space:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #f9fafb;
+        }
+
+        .show-hint {
+            background: var(--warning);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 0.5rem 0;
+        }
+
+        .show-hint:hover {
+            background: #dd6b20;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .hint {
+            background: #fffaf0;
+            border-left: 4px solid var(--warning);
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 4px;
+            display: none;
+            color: var(--text-dark);
+        }
+
+        .hint.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* SELF-ASSESSMENT */
+        .assessment {
+            background: linear-gradient(135deg, #f0fdf4 0%, #f0f9ff 100%);
+            border: 2px solid var(--success);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .assessment h4 {
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .assessment-question {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: white;
+            border-radius: 6px;
+            border-left: 4px solid var(--success);
+        }
+
+        .assessment-question label {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            margin: 0.6rem 0;
+        }
+
+        .assessment-question input[type="radio"], 
+        .assessment-question input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--success);
+        }
+
+        .submit-assessment {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .submit-assessment:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .assessment-result {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 6px;
+            display: none;
+            font-weight: 600;
+        }
+
+        .assessment-result.success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid var(--success);
+        }
+
+        .assessment-result.warning {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid var(--accent);
+        }
+
+        .assessment-result.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        /* EXERCISE LEVELS */
+        .level-badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .level-principiante {
+            background: #d4f4dd;
+            color: #0b5f1a;
+        }
+
+        .level-intermedio {
+            background: #fef08a;
+            color: #78350f;
+        }
+
+        .level-avanzado {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        /* APPLICATIONS */
+        .application-tabs {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .app-tab {
+            flex: 1;
+            min-width: 180px;
+            padding: 1rem;
+            background: var(--bg-light);
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .app-tab:hover, .app-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .application-content {
+            display: none;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        .application-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            color: white;
+            margin: 0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.6rem;
+            }
+
+            nav {
+                gap: 0.5rem;
+            }
+
+            nav button {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            h3 {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* UTILITY */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-2 {
+            margin-top: 2rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+
+        .highlight {
+            background: #fffacd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+
+        /* Progress indicator */
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* CALCULATOR STYLES */
+        .card.warning {
+            border-left-color: var(--warning);
+        }
+
+        #plot3D, #plotContour, #plotXSection, #plotYSection {
+            background: white;
+            border-radius: 6px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📊 Funciones Multivariadas</h1>
+        <p>Cartilla Didáctica Interactiva - Cálculo Multivariado | UCompensar</p>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" data-section="inicio">Inicio</button>
+        <button class="nav-btn" data-section="dominio-rango">Dominio y Rango</button>
+        <button class="nav-btn" data-section="derivadas">Derivadas Parciales</button>
+        <button class="nav-btn" data-section="calculadora">Calculadora</button>
+        <button class="nav-btn" data-section="recursos">Recursos</button>
+    </nav>
+
+    <div class="container">
+        <!-- INICIO -->
+        <div id="inicio" class="section active">
+            <div class="card">
+                <h2><span class="icon">🎯</span>Bienvenida</h2>
+                <p>
+                    Esta cartilla didáctica te introduce en el fascinante mundo de las <strong>funciones multivariadas</strong>,
+                    herramienta fundamental en matemáticas aplicadas, ciencia de datos, ingeniería y multimedia.
+                </p>
+                <p>
+                    A lo largo de esta cartilla estudiaremos dos temas clave:
+                </p>
+                <ul style="margin-left: 1.5rem;">
+                    <li><strong>Dominio y Rango:</strong> Conceptualización del espacio de entrada y salida de funciones</li>
+                    <li><strong>Derivadas Parciales:</strong> Tasas de cambio en direcciones específicas</li>
+                </ul>
+            </div>
+
+            <div class="card accent">
+                <h2><span class="icon">💡</span>¿Por qué es importante?</h2>
+                <p>Las funciones multivariadas aparecen en:</p>
+                
+                <h4>📈 Ciencia de Datos</h4>
+                <p>Modelos de predicción que dependen de múltiples características (features) para predecir variables objetivo.</p>
+
+                <h4>🏭 Ingeniería Industrial</h4>
+                <p>Optimización de procesos con múltiples variables (producción, costo, tiempo) bajo restricciones realistas.</p>
+
+                <h4>🎨 Multimedia</h4>
+                <p>Transformaciones geométricas, procesamiento de imágenes y síntesis de contenido multimedia.</p>
+            </div>
+
+            <div class="card success">
+                <h2><span class="icon">🚀</span>Cómo usar esta cartilla</h2>
+                <ol style="margin-left: 1.5rem;">
+                    <li>Selecciona un tema en la navegación superior</li>
+                    <li>Lee el desarrollo teórico cuidadosamente</li>
+                    <li>Resuelve los ejercicios propuestos (espacios en blanco)</li>
+                    <li>Consulta las pistas si es necesario</li>
+                    <li>Completa la autoevaluación para verificar tu comprensión</li>
+                    <li>Revisa los recursos adicionales</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- DOMINIO Y RANGO -->
+        <div id="dominio-rango" class="section">
+            <div class="card">
+                <h2><span class="icon">📍</span>Tema 1: Dominio y Rango</h2>
+            </div>
+
+            <!-- Teoría -->
+            <div class="card">
+                <h3>1.1 Conceptos Fundamentales</h3>
+                
+                <p>
+                    Una <strong>función multivariada</strong> es una regla que asigna a cada n-tupla de números reales 
+                    <span class="highlight">(x₁, x₂, ..., xₙ)</span> un único valor real.
+                </p>
+
+                <h4>Notación matemática:</h4>
+                <div class="formula">
+f: ℝⁿ → ℝ
+(x₁, x₂, ..., xₙ) ↦ f(x₁, x₂, ..., xₙ) = z
+                </div>
+
+                <h4>Ejemplos:</h4>
+                <div class="example-box">
+                    <strong>Ejemplo 1:</strong> f(x, y) = x² + y² - xy<br>
+                    Función de dos variables (n=2)
+
+                    <br><br><strong>Ejemplo 2:</strong> f(x, y, z) = √(x² + y² + z²)<br>
+                    Función de tres variables (n=3), representa la distancia al origen
+
+                    <br><br><strong>Ejemplo 3:</strong> f(x, y) = ln(xy)<br>
+                    Función de dos variables con restricción: x, y > 0
+                </div>
+
+                <h3>1.2 Dominio de una Función Multivariada</h3>
+
+                <p>
+                    El <span class="highlight">dominio</span> es el conjunto de todas las n-tuplas 
+                    <strong>(x₁, x₂, ..., xₙ)</strong> para las cuales la función está definida.
+                </p>
+
+                <h4>Notación:</h4>
+                <div class="formula">
+Dom(f) = {(x₁, x₂, ..., xₙ) ∈ ℝⁿ | f(x₁, x₂, ..., xₙ) está definida}
+                </div>
+
+                <h4>Restricciones comunes:</h4>
+                <ul style="margin-left: 1.5rem;">
+                    <li><strong>Raíz de índice par:</strong> √x requiere x ≥ 0</li>
+                    <li><strong>Logaritmo:</strong> ln(x) requiere x > 0</li>
+                    <li><strong>División:</strong> 1/x requiere x ≠ 0</li>
+                    <li><strong>Raíz cuadrada de suma:</strong> √(x² + y²) siempre definida en ℝ²</li>
+                </ul>
+
+                <h3>Ejemplos de Dominio</h3>
+
+                <div class="example-box">
+                    <strong>Ejemplo 1:</strong> f(x, y) = √(x + y)<br><br>
+                    <strong>Condición:</strong> x + y ≥ 0<br>
+                    <strong>Dominio:</strong> Dom(f) = {(x, y) ∈ ℝ² | x + y ≥ 0}<br>
+                    <em>Geométricamente: el semiplano por encima/sobre la recta y = -x</em>
+                </div>
+
+                <div class="example-box">
+                    <strong>Ejemplo 2:</strong> f(x, y) = 1/(xy)<br><br>
+                    <strong>Condición:</strong> xy ≠ 0 (ni x ni y pueden ser cero)<br>
+                    <strong>Dominio:</strong> Dom(f) = {(x, y) ∈ ℝ² | x ≠ 0, y ≠ 0}<br>
+                    <em>Geométricamente: todo ℝ² excepto los ejes coordenados</em>
+                </div>
+
+                <div class="example-box">
+                    <strong>Ejemplo 3:</strong> f(x, y) = ln(x² - y)<br><br>
+                    <strong>Condición:</strong> x² - y > 0 ⟹ y < x²<br>
+                    <strong>Dominio:</strong> Dom(f) = {(x, y) ∈ ℝ² | y < x²}<br>
+                    <em>Geométricamente: región por debajo de la parábola y = x²</em>
+                </div>
+
+                <h3>1.3 Rango de una Función Multivariada</h3>
+
+                <p>
+                    El <span class="highlight">rango</span> (o imagen) es el conjunto de todos los valores 
+                    <strong>z</strong> que la función puede producir.
+                </p>
+
+                <h4>Notación:</h4>
+                <div class="formula">
+Ran(f) = {z ∈ ℝ | z = f(x₁, x₂, ..., xₙ) para algún (x₁, x₂, ..., xₙ) ∈ Dom(f)}
+                </div>
+
+                <h4>Métodos para encontrar el rango:</h4>
+                <ul style="margin-left: 1.5rem;">
+                    <li><strong>Análisis de extremos:</strong> Encontrar máximos y mínimos locales</li>
+                    <li><strong>Límites:</strong> Evaluar el comportamiento cuando las variables tienden a infinito</li>
+                    <li><strong>Propiedades algebraicas:</strong> Usar desigualdades matemáticas</li>
+                    <li><strong>Gráficos:</strong> Visualizar en 2D o 3D cuando sea posible</li>
+                </ul>
+
+                <h3>Ejemplos de Rango</h3>
+
+                <div class="example-box">
+                    <strong>Ejemplo 1:</strong> f(x, y) = x² + y²<br><br>
+                    <strong>Análisis:</strong> Puesto que x² ≥ 0 y y² ≥ 0, tenemos f(x,y) ≥ 0.<br>
+                    El mínimo es f(0,0) = 0.<br>
+                    Para cualquier valor k ≥ 0, podemos encontrar (x,y) tal que x² + y² = k (círculo de radio √k).<br>
+                    <strong>Rango:</strong> Ran(f) = [0, ∞)
+                </div>
+
+                <div class="example-box">
+                    <strong>Ejemplo 2:</strong> f(x, y) = xy<br><br>
+                    <strong>Análisis:</strong> Podemos encontrar valores positivos (x=2, y=3 ⟹ f=6),<br>
+                    negativos (x=2, y=-3 ⟹ f=-6),<br>
+                    y cero (x=0, y=cualquiera ⟹ f=0).<br>
+                    <strong>Rango:</strong> Ran(f) = ℝ (todos los números reales)
+                </div>
+
+                <div class="example-box">
+                    <strong>Ejemplo 3:</strong> f(x, y) = e^(x+y)<br><br>
+                    <strong>Análisis:</strong> Exponencial siempre positiva: e^(cualquier) > 0<br>
+                    Cuando x+y → ∞, f → ∞<br>
+                    Cuando x+y → -∞, f → 0⁺<br>
+                    <strong>Rango:</strong> Ran(f) = (0, ∞)
+                </div>
+            </div>
+
+            <!-- EJERCICIOS TEMA 1 -->
+            <div class="card">
+                <h3>1.4 Ejercicios Propuestos - Dominio y Rango</h3>
+
+                <!-- Ejercicio 1 -->
+                <div class="exercise">
+                    <h4>
+                        Ejercicio 1: Dominio Básico
+                        <span class="level-badge level-principiante">Principiante</span>
+                    </h4>
+                    <div class="exercise-statement">
+                        <strong>Encuentre el dominio de:</strong><br>
+                        f(x, y) = √(x - y)
+                    </div>
+                    <textarea class="solution-space" placeholder="Escribe tu solución aquí (describe las restricciones y expresa el dominio)"></textarea>
+                    <button class="show-hint" onclick="toggleHint(this)">💡 Mostrar pista</button>
+                    <div class="hint">
+                        <strong>Pista:</strong> Una raíz cuadrada requiere que el radicando sea ≥ 0.<br>
+                        Entonces: x - y ≥ 0 ⟹ x ≥ y
+                    </div>
+                </div>
+
+                <!-- Ejercicio 2 -->
+                <div class="exercise">
+                    <h4>
+                        Ejercicio 2: Rango Directo
+                        <span class="level-badge level-principiante">Principiante</span>
+                    </h4>
+                    <div class="exercise-statement">
+                        <strong>Encuentre el rango de:</strong><br>
+                        f(x, y) = x² + 4y²
+                    </div>
+                    <textarea class="solution-space" placeholder="Escribe tu solución aquí (justifica por qué el rango tiene esa forma)"></textarea>
+                    <button class="show-hint" onclick="toggleHint(this)">💡 Mostrar pista</button>
+                    <div class="hint">
+                        <strong>Pista:</strong> Tanto x² como 4y² son no negativos.<br>
+                        ¿Cuál es el valor mínimo? ¿Hay un máximo?
+                    </div>
+                </div>
+
+                <!-- Ejercicio 3 -->
+                <div class="exercise">
+                    <h4>
+                        Ejercicio 3: Dominio Múltiple
+                        <span class="level-badge level-intermedio">Intermedio</span>
+                    </h4>
+                    <div class="exercise-statement">
+                        <strong>Encuentre el dominio de:</strong><br>
+                        f(x, y) = ln(x² + y² - 1)
+                    </div>
+                    <textarea class="solution-space" placeholder="Escribe tu solución aquí (describe la región geométricamente)"></textarea>
+                    <button class="show-hint" onclick="toggleHint(this)">💡 Mostrar pista</button>
+                    <div class="hint">
+                        <strong>Pista:</strong> El logaritmo requiere argumento > 0.<br>
+                        Entonces: x² + y² - 1 > 0 ⟹ x² + y² > 1<br>
+                        Esta es la región fuera de un círculo.
+                    </div>
+                </div>
+
+                <!-- Ejercicio 4 -->
+                <div class="exercise">
+                    <h4>
+                        Ejercicio 4: Dominio Combinado
+                        <span class="level-badge level-intermedio">Intermedio</span>
+                    </h4>
+                    <div class="exercise-statement">
+                        <strong>Encuentre el dominio de:</strong><br>
+                        f(x, y) = √(y - x²) / (x - 2)
+                    </div>
+                    <textarea class="solution-space" placeholder="Escribe tu solución aquí (considera numerador y denominador)"></textarea>
+                    <button class="show-hint" onclick="toggleHint(this)">💡 Mostrar pista</button>
+                    <div class="hint">
+                        <strong>Pista:</strong> Dos restricciones:<br>
+                        1) y - x² ≥ 0 (para la raíz)<br>
+                        2) x - 2 ≠ 0 (para la división)<br>
+                        Combínalas.
+                    </div>
+                </div>
+
+                <!-- Ejercicio 5 -->
+                <div class="exercise">
+                    <h4>
+                        Ejercicio 5: Rango Avanzado (Ciencia de Datos)
+                        <span class="level-badge level-avanzado">Avanzado</span>
+                    </h4>
+                    <div class="exercise-statement">
+                        <strong>Aplicación a Ciencia de Datos:</strong><br>
+                        Una función de confianza (probabilidad) en un modelo de predicción está definida como:<br>
+                        f(x, y) = e^(-x²-y²)<br>
+                        donde x, y son errores estandarizados.<br><br>
+                        <strong>Encuentre:</strong> El rango de esta función y explique su significado.
+                    </div>
+                    <textarea class="solution-space" placeholder="Escribe tu solución aquí (¿cuándo la confianza es máxima y mínima?)"></textarea>
+                    <button class="show-hint" onclick="toggleHint(this)">💡 Mostrar pista</button>
+                    <div class="hint">
+                        <strong>Pista:</strong> La función es una campana gaussiana 2D.<br>
+                        Máximo en (0,0): f(0,0) = e⁰ = 1<br>
+                        Mínimo cuando x² + y² → ∞: f → 0
+                    </div>
+                </div>
+
+                <!-- Ejercicio 6 -->
+                <div class="exercise">
+                    <h4>
+                        Ejercicio 6: Dominio con Interpretación (Ingeniería Industrial)
+                        <span class="level-badge level-avanzado">Avanzado</span>
+                    </h4>
+                    <div class="exercise-statement">
+                        <strong>Aplicación a Ingeniería Industrial:</strong><br>
+                        Un fabricante produce dos productos. El costo total (en miles) es:<br>
+                        C(x, y) = √(100 - x - y)<br>
+                        donde x, y son unidades producidas en cientos.<br><br>
+                        <strong>Encuentre:</strong> El dominio e interprete qué significa en contexto industrial.
+                    </div>
+                    <textarea class="solution-space" placeholder="Escribe tu solución aquí (¿cuál es la capacidad máxima de producción?)"></textarea>
+                    <button class="show-hint" onclick="toggleHint(this)">💡 Mostrar pista</button>
+                    <div class="hint">
+                        <strong>Pista:</strong> Restricción: 100 - x - y ≥ 0 ⟹ x + y ≤ 100<br>
+                        También x ≥ 0, y ≥ 0 (no hay producción negativa)<br>
+                        Interpreta: ¿cuál es la máxima producción combinada?
+                    </div>
+                </div>
+            </div>
+
+            <!-- AUTOEVALUACIÓN TEMA 1 -->
+            <div class="card success">
+                <h3>1.5 Autoevaluación - Dominio y Rango</h3>
+                <div class="assessment">
+                    <h4><span class="icon">✓</span>Autoevaluación Interactiva</h4>
+                    <p>Responde las siguientes preguntas para verificar tu comprensión:</p>
+
+                    <div class="assessment-question">
+                        <strong>Pregunta 1:</strong> ¿Cuál es el dominio de f(x, y) = 1/√(x² - y²)?<br>
+                        <label><input type="radio" name="q1" value="a"> a) ℝ² (todos los números)</label>
+                        <label><input type="radio" name="q1" value="b"> b) {(x,y) | x² > y²} = {(x,y) | |x| > |y|}</label>
+                        <label><input type="radio" name="q1" value="c"> c) {(x,y) | x² + y² > 0}</label>
+                        <label><input type="radio" name="q1" value="d"> d) {(x,y) | x ≠ 0, y ≠ 0}</label>
+                    </div>
+
+                    <div class="assessment-question">
+                        <strong>Pregunta 2:</strong> ¿Cuál es el rango de f(x, y) = -√(x² + y²)?<br>
+                        <label><input type="radio" name="q2" value="a"> a) [0, ∞)</label>
+                        <label><input type="radio" name="q2" value="b"> b) (-∞, 0]</label>
+                        <label><input type="radio" name="q2" value="c"> c) ℝ</label>
+                        <label><input type="radio" name="q2" value="d"> d) {0}</label>
+                    </div>
+
+                    <div class="assessment-question">
+                        <strong>Pregunta 3:</strong> Una función f: ℝ² → ℝ tiene Dom(f) = {(x,y) | x + y > 0}. 
+                        Esto significa:<br>
+                        <label><input type="radio" name="q3" value="a"> a) Una media luna (semiplano)</label>
+                        <label><input type="radio" name="q3" value="b"> b) Un círculo</label>
+                        <label><input type="radio" name="q3" value="c"> c) Una elipse</label>
+                        <label><input type="radio" name="q3" value="d"> d) Un cubo</label>
+                    </div>
+
+                    <button class="submit-assessment" onclick="evaluateAssessment1()">Enviar Autoevaluación</button>
+                    <div class="assessment-result" id="assessment-result1"></div>
+                </div>
+            </div>
+
+            <!-- APLICACIONES TEMA 1 -->
+            <div class="card accent">
+                <h3>1.6 Aplicaciones Profesionales - Dominio y Rango</h3>
+                
+                <div class="application-tabs">
+                    <button class="app-tab active" onclick="switchApp(this, 'app-datos1')">📈 Ciencia de Datos</button>
+                    <button class="app-tab" onclick="switchApp(this, 'app-indus1')">🏭 Ingeniería Industrial</button>
+                    <button class="app-tab" onclick="switchApp(this, 'app-multi1')">🎨 Multimedia</button>
+                </div>
+
+                <div id="app-datos1" class="application-content active">
+                    <h4>Ciencia de Datos: Modelo de Regresión</h4>
+                    <p>
+                        En regresión lineal multivariada, una función predictiva es:
+                    </p>
+                    <div class="formula">
+ŷ = β₀ + β₁x₁ + β₂x₂ + ... + βₙxₙ
+                    </div>
+                    <p>
+                        <strong>Dominio:</strong> Las variables independientes x₁, x₂, ..., xₙ 
+                        representan características del cliente (edad, ingresos, antigüedad). 
+                        El dominio es el conjunto de tuplas válidas de características observables.<br><br>
+                        <strong>Rango:</strong> Las predicciones ŷ deben estar en un rango sensible 
+                        (ej: probabilidades entre 0 y 1, o salarios realistas entre ciertos límites).
+                    </p>
+                </div>
+
+                <div id="app-indus1" class="application-content">
+                    <h4>Ingeniería Industrial: Función de Producción</h4>
+                    <p>
+                        Una función de producción Cobb-Douglas es:
+                    </p>
+                    <div class="formula">
+Q(L, K) = A·L^a·K^b
+                    </div>
+                    <p>
+                        donde L es mano de obra, K es capital, A es productividad total.<br><br>
+                        <strong>Dominio:</strong> L ≥ 0, K ≥ 0 (no existen recursos negativos)<br>
+                        <strong>Rango:</strong> Q ≥ 0 (la producción es no negativa)
+                    </p>
+                </div>
+
+                <div id="app-multi1" class="application-content">
+                    <h4>Multimedia: Transformaciones Geométricas</h4>
+                    <p>
+                        En gráficos 3D, una rotación se describe como función:
+                    </p>
+                    <div class="formula">
+T(x, y, z) = (x', y', z')
+                    </div>
+                    <p>
+                        <strong>Dominio:</strong> ℝ³ (cualquier punto 3D del espacio)<br>
+                        <strong>Rango:</strong> ℝ³ (la rotación es una biyección que preserva distancias)
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DERIVADAS PARCIALES -->
+        <div id="derivadas" class="section">
+            <div class="card">
+                <h2><span class="icon">📐</span>Tema 2: Derivadas Parciales</h2>
+            </div>
+
+            <!-- Teoría -->
+            <div class="card">
+                <h3>2.1 Concepto de Derivada Parcial</h3>
+                
+                <p>
+                    Una <strong>derivada parcial</strong> mide la tasa de cambio de una función 
+                    respecto a una variable, manteniendo las demás constantes.
+                </p>
+
+                <h4>Intuición física:</h4>
+                <p>
+                    Imagina que estás en una montaña. La <strong>pendiente del terreno</strong> 
+                    depende de la dirección en que camines:
+                </p>
+                <ul style="margin-left: 1.5rem;">
+                    <li>Si caminas <strong>hacia el norte</strong>, hay una pendiente específica</li>
+                    <li>Si caminas <strong>hacia el este</strong>, hay otra pendiente diferente</li>
+                    <li>Las derivadas parciales miden estas pendientes direccionales</li>
+                </ul>
+
+                <h4>Notación:</h4>
+                <div class="formula">
+∂f/∂x  (léase "derivada parcial de f con respecto a x")
+∂f/∂y  (léase "derivada parcial de f con respecto a y")
+
+Alternativas: fₓ, f₁, Dₓf
+                </div>
+
+                <h3>2.2 Definición Formal</h3>
+
+                <p>La derivada parcial de f respecto a x en el punto (a, b) es:</p>
+
+                <div class="formula">
+∂f/∂x|(a,b) = lim[h→0] (f(a+h, b) - f(a, b)) / h
+                </div>
+
+                <p><strong>En palabras:</strong> Cambiamos x un poco (suma h), mantenemos y fijo, 
+                y vemos cuánto cambia f.</p>
+
+                <h4>Analogía 1D:</h4>
+                <p>En cálculo de una variable: f'(x) = lim[h→0] (f(x+h) - f(x)) / h</p>
+                <p>En multivariable es lo <strong>mismo principio</strong>, solo que mantenemos otras variables fijas.</p>
+
+                <h3>2.3 Cálculo de Derivadas Parciales</h3>
+
+                <h4>Reglas (aplicadas a cada variable por separado):</h4>
+                <ul style="margin-left: 1.5rem;">
+                    <li><strong>Potencia:</strong> ∂/∂x(x^n) = n·x^(n-1)</li>
+                    <li><strong>Suma:</strong> ∂/∂x(f + g) = ∂f/∂x + ∂g/∂x</li>
+                    <li><strong>Producto:</strong> ∂/∂x(f·g) = (∂f/∂x)·g + f·(∂g/∂x)</li>
+                    <li><strong>Cociente:</strong> ∂/∂x(f/g) = [(∂f/∂x)·g - f·(∂g/∂x)] / g²</li>
+                    <li><strong>Cadena:</strong> ∂/∂x(f(g(x,y))) = (df/dg)·(∂g/∂x)</li>
+                </ul>
+
+                <div class="example-box">
+                    <strong>Ejemplo 1:</strong> f(x, y) = 3x²y + 5xy² - 7x + 2<br><br>
+                    <strong>Derivada parcial respecto a x:</strong><br>
+                    ∂f/∂x = 6xy + 5y² - 7<br>
+                    (Tratamos y como constante)
+                    <br><br>
+                    <strong>Derivada parcial respecto a y:</strong><br>
+                    ∂f/∂y = 3x² + 10xy<br>
+                    (Tratamos x como constante, el término -7x desaparece)
+                </div>
+
+                <div class="example-box">
+                    <strong>Ejemplo 2:</strong> f(x, y) = e^(x²y)<br><br>
+                    <strong>Derivada parcial respecto a x:</strong><br>
+                    ∂f/∂x = e^(x²y) · ∂/∂x(x²y) = e^(x²y) · 2xy<br>
+                    (Usamos regla de la cadena)
+                    <br><br>
+                    <strong>Derivada parcial respecto a y:</strong><br>
+                    ∂f/∂y = e^(x²y) · ∂/∂y(x²y) = e^(x²y) · x²
+                </div>
+
+                <div class="example-box">
+                    <strong>Ejemplo 3:</strong> f(x, y) = √(x² + y²)<br><br>
+                    <strong>Derivada parcial respecto a x:</strong><br>
+                    ∂f/∂x = 1/(2√(x²+y²)) · 2x = x/√(x²+y²)
+                    <br><br>
+                    <strong>Derivada parcial respecto a y:</strong><br>
+                    ∂f/∂y = 1/(2√(x²+y²)) · 2y = y/√(x²+y²)
+                </div>
+
+                <h3>2.4 Interpretación Geométrica</h3>
+
+                <p>
+                    Si imaginamos la gráfica de z = f(x, y) como una <strong>superficie 3D</strong>:
+                </p>
+                <ul style="margin-left: 1.5rem;">
+                    <li>∂f/∂x es la <strong>pendiente de la curva</strong> que resulta de fijar y = b y variar x</li>
+                    <li>∂f/∂y es la <strong>pendiente de la curva</strong> que resulta de fijar x = a y variar y</li>
+                </ul>
+
+                <p>
+                    <strong>En un mapa topográfico:</strong> Las curvas de nivel (isóbaras) representan puntos 
+                    con la misma altitud. El gradiente (vector de derivadas parciales) apunta en la dirección 
+                    de máxima pendiente.
+                </p>
+
+                <h3>2.5 Derivadas Parciales de Orden Superior</h3>
+
+                <p>Podemos derivar nuevamente respecto a x o y:</p>
+
+                <div class="formula">
+∂²f/∂x² = ∂/∂x(∂f/∂x)  (segunda derivada respecto a x)
+∂²f/∂y² = ∂/∂y(∂f/∂y)  (segunda derivada respecto a y)
+∂²f/∂x∂y = ∂/∂y(∂f/∂x)  (derivada mixta: primero x, luego y)
+                </div>
+
+                <div class="example-box">
+                    <strong>Ejemplo:</strong> f(x, y) = x³y² + 5x<br><br>
+                    ∂f/∂x = 3x²y² + 5<br>
+                    ∂²f/∂x² = 6xy²<br><br>
+                    ∂f/∂y = 2x³y<br>
+                    ∂²f/∂y² = 2x³<br><br>
+                    ∂²f/∂x∂y = ∂/∂y(3x²y² + 5) = 6x²y<br>
+                    ∂²f/∂y∂x = ∂/∂x(2x³y) = 6x²y  ✓ (son iguales, si f es "suave")
+                </div>
+
+                <h3>2.6 Aplicaciones del Gradiente</h3>
+
+                <p>El <strong>gradiente</strong> es el vector de todas las derivadas parciales:</p>
+
+                <div class="formula">
+∇f(x, y) = (∂f/∂x, ∂f/∂y) = (fₓ, fᵧ)
+                </div>
+
+                <p><strong>Propiedades:</strong></p>
+                <ul style="margin-left: 1.5rem;">
+                    <li>Apunta en la dirección de <strong>máximo crecimiento</strong> de f</li>
+                    <li>Su magnitud ||∇f|| es la <strong>tasa máxima de cambio</strong></li>
+                    <li>Es <strong>perpendicular</strong> a las curvas de nivel de f</li>
+                </ul>
+
+                <div class="example-box">
+                    <strong>Ejemplo:</strong> f(x, y) = x² + 2y²<br><br>
+                    ∇f = (2x, 4y)<br><br>
+                    En el punto (1, 1):<br>
+                    ∇f(1, 1) = (2, 4)<br>
+                    Esto significa: crece más rápido en dirección hacia arriba-derecha.<br>
+                    La magnitud es ||∇f|| = √(4 + 16) = √20 ≈ 4.47
+                </div>
+            </div>
+
+            <!-- EJERCICIOS TEMA 2 -->
+            <div class="card">
+                <h3>2.7 Ejercicios Propuestos - Derivadas Parciales</h3>
+
+                <!-- Ejercicio 1 -->
+                <div class="exercise">
+                    <h4>
+                        Ejercicio 1: Derivada Parcial Básica
+                        <span class="level-badge level-principiante">Principiante</span>
+                    </h4>
+                    <div class="exercise-statement">
+                        <strong>Calcule ∂f/∂x y ∂f/∂y para:</strong><br>
+                        f(x, y) = 4x³ + 2xy² - 5y + 3
+                    </div>
+                    <textarea class="solution-space" placeholder="Escribe ∂f/∂x y ∂f/∂y paso a paso"></textarea>
+                    <button class="show-hint" onclick="toggleHint(this)">💡 Mostrar pista</button>
+                    <div class="hint">
+                        <strong>Pista:</strong><br>
+                        Para ∂f/∂x: trata y como constante.<br>
+                        Para ∂f/∂y: trata x como constante y recuerda que d/dy(5y) = 5
+                    </div>
+                </div>
+
+                <!-- Ejercicio 2 -->
+                <div class="exercise">
+                    <h4>
+                        Ejercicio 2: Derivada Parcial Exponencial
+                        <span class="level-badge level-principiante">Principiante</span>
+                    </h4>
+                    <div class="exercise-statement">
+                        <strong>Calcule ∂f/∂x y ∂f/∂y para:</strong><br>
+                        f(x, y) = e^(2x+y)
+                    </div>
+                    <textarea class="solution-space" placeholder="Usa la regla de la cadena"></textarea>
+                    <button class="show-hint" onclick="toggleHint(this)">💡 Mostrar pista</button>
+                    <div class="hint">
+                        <strong>Pista:</strong> Regla de cadena:<br>
+                        ∂/∂x[e^u] = e^u · ∂u/∂x<br>
+                        donde u = 2x + y
+                    </div>
+                </div>
+
+                <!-- Ejercicio 3 -->
+                <div class="exercise">
+                    <h4>
+                        Ejercicio 3: Derivada Parcial de Logaritmo
+                        <span class="level-badge level-intermedio">Intermedio</span>
+                    </h4>
+                    <div class="exercise-statement">
+                        <strong>Calcule ∂f/∂x y ∂f/∂y para:</strong><br>
+                        f(x, y) = ln(x² + y²)
+                    </div>
+                    <textarea class="solution-space" placeholder="Aplica la regla de la cadena"></textarea>
+                    <button class="show-hint" onclick="toggleHint(this)">💡 Mostrar pista</button>
+                    <div class="hint">
+                        <strong>Pista:</strong><br>
+                        ∂/∂x[ln(u)] = (1/u)·∂u/∂x<br>
+                        donde u = x² + y²<br>
+                        ∂u/∂x = 2x, ∂u/∂y = 2y
+                    </div>
+                </div>
+
+                <!-- Ejercicio 4 -->
+                <div class="exercise">
+                    <h4>
+                        Ejercicio 4: Derivada Parcial de Producto
+                        <span class="level-badge level-intermedio">Intermedio</span>
+                    </h4>
+                    <div class="exercise-statement">
+                        <strong>Calcule ∂f/∂x para:</strong><br>
+                        f(x, y) = xy·e^(x+y)<br><br>
+                        <strong>Luego calcule ∂²f/∂x² (segunda derivada parcial)</strong>
+                    </div>
+                    <textarea class="solution-space" placeholder="Usa la regla del producto, luego deriva nuevamente"></textarea>
+                    <button class="show-hint" onclick="toggleHint(this)">💡 Mostrar pista</button>
+                    <div class="hint">
+                        <strong>Pista:</strong><br>
+                        Regla del producto: ∂/∂x[u·v] = (∂u/∂x)·v + u·(∂v/∂x)<br>
+                        Donde u = xy, v = e^(x+y)<br>
+                        Para la segunda derivada, repite el proceso.
+                    </div>
+                </div>
+
+                <!-- Ejercicio 5 -->
+                <div class="exercise">
+                    <h4>
+                        Ejercicio 5: Gradiente y Aplicación (Ciencia de Datos)
+                        <span class="level-badge level-avanzado">Avanzado</span>
+                    </h4>
+                    <div class="exercise-statement">
+                        <strong>Aplicación a Ciencia de Datos:</strong><br>
+                        Una función de pérdida (error) de una red neuronal es:<br>
+                        L(w₁, w₂) = (y - (w₁x₁ + w₂x₂))²<br>
+                        donde w₁, w₂ son pesos, y es valor real, x₁, x₂ son características.<br><br>
+                        Asume y=3, x₁=2, x₂=1<br>
+                        L(w₁, w₂) = (3 - 2w₁ - w₂)²<br><br>
+                        <strong>Calcule:</strong> ∇L = (∂L/∂w₁, ∂L/∂w₂) en el punto (w₁, w₂) = (1, 1)
+                    </div>
+                    <textarea class="solution-space" placeholder="Expande, calcula derivadas, evalúa en (1,1)"></textarea>
+                    <button class="show-hint" onclick="toggleHint(this)">💡 Mostrar pista</button>
+                    <div class="hint">
+                        <strong>Pista:</strong><br>
+                        L = (3 - 2w₁ - w₂)²<br>
+                        ∂L/∂w₁ = 2(3 - 2w₁ - w₂)·(-2)<br>
+                        En (1,1): L(1,1) = (3-2-1)² = 0<br>
+                        ∇L(1,1) = ?
+                    </div>
+                </div>
+
+                <!-- Ejercicio 6 -->
+                <div class="exercise">
+                    <h4>
+                        Ejercicio 6: Optimización (Ingeniería Industrial)
+                        <span class="level-badge level-avanzado">Avanzado</span>
+                    </h4>
+                    <div class="exercise-statement">
+                        <strong>Aplicación a Ingeniería Industrial:</strong><br>
+                        Una función de ganancia es:<br>
+                        Π(x, y) = 100x + 80y - 2x² - 3y² - xy<br>
+                        donde x, y son cantidades producidas de dos productos.<br><br>
+                        <strong>Encuentre los puntos críticos resolviendo:</strong><br>
+                        ∂Π/∂x = 0 y ∂Π/∂y = 0
+                    </div>
+                    <textarea class="solution-space" placeholder="Calcula ambas derivadas parciales, iguala a cero, resuelve el sistema"></textarea>
+                    <button class="show-hint" onclick="toggleHint(this)">💡 Mostrar pista</button>
+                    <div class="hint">
+                        <strong>Pista:</strong><br>
+                        ∂Π/∂x = 100 - 4x - y = 0<br>
+                        ∂Π/∂y = 80 - 6y - x = 0<br>
+                        Sistema de 2 ecuaciones, 2 incógnitas. Resuelve por sustitución o matrices.
+                    </div>
+                </div>
+            </div>
+
+            <!-- AUTOEVALUACIÓN TEMA 2 -->
+            <div class="card success">
+                <h3>2.8 Autoevaluación - Derivadas Parciales</h3>
+                <div class="assessment">
+                    <h4><span class="icon">✓</span>Autoevaluación Interactiva</h4>
+                    <p>Responde las siguientes preguntas para verificar tu comprensión:</p>
+
+                    <div class="assessment-question">
+                        <strong>Pregunta 1:</strong> Para f(x, y) = 5x²y + 3y, ¿cuál es ∂f/∂x?<br>
+                        <label><input type="radio" name="q4" value="a"> a) 10xy + 3</label>
+                        <label><input type="radio" name="q4" value="b"> b) 10xy</label>
+                        <label><input type="radio" name="q4" value="c"> c) 5x² + 3</label>
+                        <label><input type="radio" name="q4" value="d"> d) 2 + 3</label>
+                    </div>
+
+                    <div class="assessment-question">
+                        <strong>Pregunta 2:</strong> ¿Cuál es la interpretación geométrica de ∂f/∂x?<br>
+                        <label><input type="radio" name="q5" value="a"> a) La pendiente en dirección norte</label>
+                        <label><input type="radio" name="q5" value="b"> b) La pendiente en dirección este (fijando y)</label>
+                        <label><input type="radio" name="q5" value="c"> c) El ángulo de la superficie</label>
+                        <label><input type="radio" name="q5" value="d"> d) El volumen bajo la curva</label>
+                    </div>
+
+                    <div class="assessment-question">
+                        <strong>Pregunta 3:</strong> El gradiente ∇f apunta en la dirección de:<br>
+                        <label><input type="radio" name="q6" value="a"> a) Máximo decrecimiento</label>
+                        <label><input type="radio" name="q6" value="b"> b) Máximo crecimiento</label>
+                        <label><input type="radio" name="q6" value="c"> c) Perpendicular a las curvas de nivel</label>
+                        <label><input type="radio" name="q6" value="d"> d) Ninguna de las anteriores</label>
+                    </div>
+
+                    <button class="submit-assessment" onclick="evaluateAssessment2()">Enviar Autoevaluación</button>
+                    <div class="assessment-result" id="assessment-result2"></div>
+                </div>
+            </div>
+
+            <!-- APLICACIONES TEMA 2 -->
+            <div class="card accent">
+                <h3>2.9 Aplicaciones Profesionales - Derivadas Parciales</h3>
+                
+                <div class="application-tabs">
+                    <button class="app-tab active" onclick="switchApp(this, 'app-datos2')">📈 Ciencia de Datos</button>
+                    <button class="app-tab" onclick="switchApp(this, 'app-indus2')">🏭 Ingeniería Industrial</button>
+                    <button class="app-tab" onclick="switchApp(this, 'app-multi2')">🎨 Multimedia</button>
+                </div>
+
+                <div id="app-datos2" class="application-content active">
+                    <h4>Ciencia de Datos: Descenso de Gradiente</h4>
+                    <p>
+                        El algoritmo más importante en aprendizaje automático es <strong>descenso de gradiente</strong>:
+                    </p>
+                    <div class="formula">
+w_nuevo = w_actual - α·∇L(w)
+                    </div>
+                    <p>
+                        donde:<br>
+                        - w son los parámetros (pesos)<br>
+                        - ∇L es el gradiente de la función de pérdida<br>
+                        - α es la tasa de aprendizaje<br><br>
+                        <strong>Interpretación:</strong> Calculamos cómo cambia el error respecto a cada parámetro.
+                        Luego ajustamos los parámetros en dirección opuesta al gradiente (hacia menor error).
+                    </p>
+                </div>
+
+                <div id="app-indus2" class="application-content">
+                    <h4>Ingeniería Industrial: Análisis de Sensibilidad</h4>
+                    <p>
+                        En optimización, las derivadas parciales indican cómo responde la ganancia a cambios en variables:
+                    </p>
+                    <div class="formula">
+∂Π/∂x = cambio en ganancia por unidad adicional de x
+                    </div>
+                    <p>
+                        <strong>Aplicación:</strong> Si ∂Π/∂x = 50, significa que producir una unidad más de x 
+                        incrementa la ganancia en aproximadamente 50 unidades monetarias.<br><br>
+                        Esta información guía decisiones: ¿vale la pena invertir en aumentar la capacidad de producción de x?
+                    </p>
+                </div>
+
+                <div id="app-multi2" class="application-content">
+                    <h4>Multimedia: Procesamiento de Imágenes</h4>
+                    <p>
+                        En visión computacional, el gradiente de la intensidad de una imagen:
+                    </p>
+                    <div class="formula">
+∇I = (∂I/∂x, ∂I/∂y)
+                    </div>
+                    <p>
+                        detecta <strong>bordes</strong> (cambios rápidos en intensidad).<br><br>
+                        <strong>Aplicación:</strong> Filtros como Sobel calculan derivadas discretas para encontrar bordes,
+                        esquinas y características importantes en fotos e imágenes médicas.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CALCULADORA -->
+        <div id="calculadora" class="section">
+            <div class="card">
+                <h2><span class="icon">🧮</span>Calculadora Interactiva</h2>
+            </div>
+
+            <div class="card accent">
+                <h3>Simulador de Funciones Multivariadas</h3>
+                <p>Esta herramienta te permite calcular derivadas parciales y visualizar gráficas en tiempo real.</p>
+
+                <div style="margin-top: 1.5rem;">
+                    <h4>Selecciona la función a analizar:</h4>
+                    <select id="functionSelect" style="width: 100%; padding: 0.8rem; border-radius: 6px; border: 2px solid var(--border); font-size: 1rem; cursor: pointer;" onchange="updateCalculator()">
+                        <option value="f1">f(x,y) = x² + y² (Paraboloide)</option>
+                        <option value="f2">f(x,y) = x² - y² (Silla de montar)</option>
+                        <option value="f3">f(x,y) = sin(x)·cos(y) (Onda 2D)</option>
+                        <option value="f4">f(x,y) = e^(-x²-y²) (Gaussiana)</option>
+                        <option value="f5">f(x,y) = ln(x²+y²) (Logaritmo radial)</option>
+                        <option value="f6">f(x,y) = xy (Silla hiperbólica)</option>
+                        <option value="f7">f(x,y) = 1/(1+x²+y²) (Meseta)</option>
+                    </select>
+                </div>
+
+                <div style="margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div>
+                        <label for="xValue"><strong>Valor de x:</strong></label>
+                        <input type="number" id="xValue" value="1" step="0.1" onchange="updateCalculator()" style="width: 100%; padding: 0.6rem; margin-top: 0.5rem; border-radius: 6px; border: 1px solid var(--border);">
+                    </div>
+                    <div>
+                        <label for="yValue"><strong>Valor de y:</strong></label>
+                        <input type="number" id="yValue" value="1" step="0.1" onchange="updateCalculator()" style="width: 100%; padding: 0.6rem; margin-top: 0.5rem; border-radius: 6px; border: 1px solid var(--border);">
+                    </div>
+                </div>
+
+                <button onclick="updateCalculator()" style="width: 100%; margin-top: 1rem; padding: 0.8rem; background: var(--primary); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 1rem; transition: all 0.3s ease;" onmouseover="this.style.background='var(--secondary)'" onmouseout="this.style.background='var(--primary)'">
+                    🔄 Calcular
+                </button>
+            </div>
+
+            <div class="card success">
+                <h3>Resultados del Cálculo</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                    <div style="background: var(--bg-light); padding: 1rem; border-radius: 6px; border-left: 4px solid var(--primary);">
+                        <strong>f(x, y) =</strong>
+                        <div id="functionValue" style="font-size: 1.3rem; color: var(--primary); font-weight: bold; margin-top: 0.5rem;">—</div>
+                    </div>
+                    <div style="background: var(--bg-light); padding: 1rem; border-radius: 6px; border-left: 4px solid var(--success);">
+                        <strong>∂f/∂x =</strong>
+                        <div id="derivativeX" style="font-size: 1.3rem; color: var(--success); font-weight: bold; margin-top: 0.5rem;">—</div>
+                    </div>
+                    <div style="background: var(--bg-light); padding: 1rem; border-radius: 6px; border-left: 4px solid var(--warning);">
+                        <strong>∂f/∂y =</strong>
+                        <div id="derivativeY" style="font-size: 1.3rem; color: var(--warning); font-weight: bold; margin-top: 0.5rem;">—</div>
+                    </div>
+                    <div style="background: var(--bg-light); padding: 1rem; border-radius: 6px; border-left: 4px solid var(--accent);">
+                        <strong>||∇f|| =</strong>
+                        <div id="gradientMagnitude" style="font-size: 1.3rem; color: var(--accent); font-weight: bold; margin-top: 0.5rem;">—</div>
+                    </div>
+                </div>
+
+                <div id="interpretationBox" style="margin-top: 1.5rem; background: #e0f4ff; border-left: 4px solid #0284c7; padding: 1rem; border-radius: 6px; display: none;">
+                    <strong style="color: #0284c7;">📝 Interpretación:</strong>
+                    <p id="interpretation" style="margin-top: 0.5rem; color: var(--text-dark); font-size: 0.95rem;">—</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Visualización 3D de la Función</h3>
+                <p style="margin-bottom: 1rem; color: var(--text-light);">
+                    La gráfica muestra la superficie z = f(x,y). El punto rojo marca la posición (x, y) ingresada.
+                </p>
+                <div id="plot3D" style="width: 100%; height: 500px; border-radius: 6px; border: 1px solid var(--border); background: white;"></div>
+            </div>
+
+            <div class="card">
+                <h3>Curvas de Nivel (Contorno)</h3>
+                <p style="margin-bottom: 1rem; color: var(--text-light);">
+                    Las curvas de nivel conectan puntos con el mismo valor de f(x,y). El vector rojo es el gradiente ∇f.
+                </p>
+                <div id="plotContour" style="width: 100%; height: 450px; border-radius: 6px; border: 1px solid var(--border); background: white;"></div>
+            </div>
+
+            <div class="card">
+                <h3>Secciones Transversales</h3>
+                <p style="margin-bottom: 1rem; color: var(--text-light);">
+                    Visualiza cómo cambia la función en las direcciones x e y (manteniendo la otra variable fija).
+                </p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div id="plotXSection" style="height: 350px; border-radius: 6px; border: 1px solid var(--border); background: white;"></div>
+                    <div id="plotYSection" style="height: 350px; border-radius: 6px; border: 1px solid var(--border); background: white;"></div>
+                </div>
+            </div>
+
+            <div class="card warning">
+                <h3>🔬 Explicación de las Gráficas</h3>
+                <h4>Gráfica 3D:</h4>
+                <p>Representa la superficie z = f(x,y) en el espacio tridimensional. El punto rojo muestra la ubicación (x, y) y su altura f(x,y).</p>
+
+                <h4>Curvas de Nivel:</h4>
+                <p>Las líneas de contorno unen puntos donde f tiene el mismo valor. Los colores indican el valor de la función. El vector rojo es el gradiente ∇f, que apunta en la dirección de máximo crecimiento.</p>
+
+                <h4>Secciones Transversales:</h4>
+                <p>
+                    <strong>Izquierda:</strong> Sección fija en y (muestra cómo varía f al cambiar x, manteniendo y constante).<br>
+                    <strong>Derecha:</strong> Sección fija en x (muestra cómo varía f al cambiar y, manteniendo x constante).<br>
+                    Las pendientes de estas curvas corresponden a ∂f/∂x y ∂f/∂y respectivamente.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Ejemplos de Simulación</h3>
+                
+                <h4>Ejemplo 1: Análisis de Paraboloide (f(x,y) = x² + y²)</h4>
+                <ol style="margin-left: 1.5rem;">
+                    <li>Selecciona "f(x,y) = x² + y²"</li>
+                    <li>Ingresa x = 2, y = 1</li>
+                    <li>Observa:
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>f(2,1) = 5 (altura en ese punto)</li>
+                            <li>∂f/∂x = 4 (sube rápido hacia +x)</li>
+                            <li>∂f/∂y = 2 (sube más lentamente hacia +y)</li>
+                            <li>El gradiente apunta "cuesta arriba" desde el origen</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <h4>Ejemplo 2: Análisis de Gaussiana (f(x,y) = e^(-x²-y²))</h4>
+                <ol style="margin-left: 1.5rem;">
+                    <li>Selecciona "f(x,y) = e^(-x²-y²)"</li>
+                    <li>Prueba con x = 0, y = 0 (máximo)
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>f(0,0) = 1 (pico máximo)</li>
+                            <li>∂f/∂x = 0, ∂f/∂y = 0 (plano en la cima)</li>
+                        </ul>
+                    </li>
+                    <li>Ahora prueba con x = 2, y = 1
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>f(2,1) ≈ 0.018 (casi cero, lejos del pico)</li>
+                            <li>Derivadas negativas (cuesta abajo hacia el origen)</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <h4>Ejemplo 3: Análisis de Silla (f(x,y) = x² - y²)</h4>
+                <ol style="margin-left: 1.5rem;">
+                    <li>Selecciona "f(x,y) = x² - y²"</li>
+                    <li>Ingresa x = 1, y = 0
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>f(1,0) = 1 (sube en dirección x)</li>
+                            <li>∂f/∂x = 2 (positivo, creciendo)</li>
+                            <li>∂f/∂y = 0 (plano en dirección y)</li>
+                        </ul>
+                    </li>
+                    <li>Ahora ingresa x = 0, y = 1
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>f(0,1) = -1 (baja en dirección y)</li>
+                            <li>∂f/∂x = 0 (plano)</li>
+                            <li>∂f/∂y = -2 (negativo, bajando)</li>
+                        </ul>
+                    </li>
+                    <li>Esta es una "silla de montar": sube en un eje, baja en otro.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- RECURSOS -->
+        <div id="recursos" class="section">
+            <div class="card">
+                <h2><span class="icon">📚</span>Recursos Complementarios</h2>
+            </div>
+
+            <div class="card accent">
+                <h3>Herramientas Computacionales Recomendadas</h3>
+                <h4>Para Visualización:</h4>
+                <ul style="margin-left: 1.5rem;">
+                    <li><strong>GeoGebra 3D:</strong> Visualiza superficies z = f(x,y)</li>
+                    <li><strong>Desmos 3D:</strong> Plataforma en línea para gráficas interactivas</li>
+                    <li><strong>Wolfram Alpha:</strong> Calcula derivadas parciales automáticamente</li>
+                </ul>
+
+                <h4>Para Programación:</h4>
+                <ul style="margin-left: 1.5rem;">
+                    <li><strong>Python + NumPy/SciPy:</strong> Cálculo numérico y simbólico</li>
+                    <li><strong>MATLAB/Octave:</strong> Matrices y derivadas numéricas</li>
+                    <li><strong>SymPy (Python):</strong> Derivación simbólica exacta</li>
+                </ul>
+
+                <h4>Para Aplicaciones Prácticas:</h4>
+                <ul style="margin-left: 1.5rem;">
+                    <li><strong>TensorFlow/PyTorch:</strong> Redes neuronales con gradientes automáticos</li>
+                    <li><strong>Scikit-learn:</strong> Modelos ML con optimización</li>
+                    <li><strong>OpenCV:</strong> Procesamiento de imágenes con gradientes</li>
+                </ul>
+            </div>
+
+            <div class="card success">
+                <h3>Consejos para el Estudio</h3>
+                <ol style="margin-left: 1.5rem;">
+                    <li><strong>Practica sin máquina:</strong> Calcula derivadas a mano para internalizarlas</li>
+                    <li><strong>Visualiza:</strong> Dibuja superficies para entender la geometría</li>
+                    <li><strong>Conecta con aplicaciones:</strong> Ve cómo se usan en tu carrera específica</li>
+                    <li><strong>Verifica con software:</strong> Usa Wolfram Alpha o SymPy para comprobar tus respuestas</li>
+                    <li><strong>Sé persistente:</strong> El cálculo multivariado es desafiante pero manejable</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3>Próximos Temas Recomendados</h3>
+                <p>Para profundizar en funciones multivariadas, continúa estudiando:</p>
+                <ul style="margin-left: 1.5rem;">
+                    <li><strong>Planos tangentes e hiperplanos:</strong> Aproximaciones lineales</li>
+                    <li><strong>Matriz Jacobiana y Hessiana:</strong> Derivadas de orden superior</li>
+                    <li><strong>Optimización multivariada:</strong> Máximos y mínimos con criterios</li>
+                    <li><strong>Multiplicadores de Lagrange:</strong> Optimización con restricciones</li>
+                    <li><strong>Integrales múltiples:</strong> Acumulación en varias dimensiones</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>💡 Cartilla Didáctica de Funciones Multivariadas | Elaborada por Astrid Bolívar - Gestora Curricular</p>
+        <p>UCompensar - Ciencias Básicas</p>
+    </footer>
+
+    <script>
+        // Navigation
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const sections = document.querySelectorAll('.section');
+
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active from all
+                navBtns.forEach(b => b.classList.remove('active'));
+                sections.forEach(s => s.classList.remove('active'));
+
+                // Add active to clicked
+                btn.classList.add('active');
+                const targetId = btn.getAttribute('data-section');
+                document.getElementById(targetId).classList.add('active');
+
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Hints
+        function toggleHint(btn) {
+            const hint = btn.nextElementSibling;
+            hint.classList.toggle('show');
+            btn.textContent = hint.classList.contains('show') ? '❌ Ocultar pista' : '💡 Mostrar pista';
+        }
+
+        // Application tabs
+        function switchApp(btn, appId) {
+            const parent = btn.parentElement;
+            const siblings = parent.querySelectorAll('.app-tab');
+            const contents = btn.parentElement.parentElement.querySelectorAll('.application-content');
+
+            siblings.forEach(s => s.classList.remove('active'));
+            contents.forEach(c => c.classList.remove('active'));
+
+            btn.classList.add('active');
+            document.getElementById(appId).classList.add('active');
+        }
+
+        // Assessments
+        function evaluateAssessment1() {
+            const answers = {
+                q1: document.querySelector('input[name="q1"]:checked')?.value,
+                q2: document.querySelector('input[name="q2"]:checked')?.value,
+                q3: document.querySelector('input[name="q3"]:checked')?.value
+            };
+
+            const correct = { q1: 'b', q2: 'b', q3: 'a' };
+            let score = 0;
+            for (let q in answers) {
+                if (answers[q] === correct[q]) score++;
+            }
+
+            const result = document.getElementById('assessment-result1');
+            const percentage = Math.round((score / 3) * 100);
+
+            if (score === 3) {
+                result.className = 'assessment-result success show';
+                result.innerHTML = `✅ ¡Excelente! Puntuación: ${percentage}%<br>
+                    Dominas completamente el concepto de dominio y rango.`;
+            } else if (score >= 2) {
+                result.className = 'assessment-result warning show';
+                result.innerHTML = `⚠️ Buen intento. Puntuación: ${percentage}%<br>
+                    Revisa los conceptos que fallaste y vuelve a intentar.`;
+            } else {
+                result.className = 'assessment-result warning show';
+                result.innerHTML = `❌ Necesitas revisar. Puntuación: ${percentage}%<br>
+                    Lee nuevamente la sección teórica y reintenta.`;
+            }
+        }
+
+        function evaluateAssessment2() {
+            const answers = {
+                q4: document.querySelector('input[name="q4"]:checked')?.value,
+                q5: document.querySelector('input[name="q5"]:checked')?.value,
+                q6: document.querySelector('input[name="q6"]:checked')?.value
+            };
+
+            const correct = { q4: 'b', q5: 'b', q6: 'b' };
+            let score = 0;
+            for (let q in answers) {
+                if (answers[q] === correct[q]) score++;
+            }
+
+            const result = document.getElementById('assessment-result2');
+            const percentage = Math.round((score / 3) * 100);
+
+            if (score === 3) {
+                result.className = 'assessment-result success show';
+                result.innerHTML = `✅ ¡Excelente! Puntuación: ${percentage}%<br>
+                    Comprendes muy bien las derivadas parciales.`;
+            } else if (score >= 2) {
+                result.className = 'assessment-result warning show';
+                result.innerHTML = `⚠️ Buen intento. Puntuación: ${percentage}%<br>
+                    Necesitas fortalecer algunos conceptos. Revisa la sección 2.4 y 2.6.`;
+            } else {
+                result.className = 'assessment-result warning show';
+                result.innerHTML = `❌ Necesitas estudiar más. Puntuación: ${percentage}%<br>
+                    Te recomendamos repasar toda la sección 2 con cuidado.`;
+            }
+        }
+
+        // CALCULATOR LOGIC
+        const functions = {
+            f1: {
+                name: 'f(x,y) = x² + y²',
+                fn: (x, y) => x*x + y*y,
+                fx: (x, y) => 2*x,
+                fy: (x, y) => 2*y,
+                interpretation: (x, y, f, fx, fy, mag) => `Paraboloide: f=${f.toFixed(3)}, gradiente=${mag.toFixed(3)} apunta "cuesta arriba".`
+            },
+            f2: {
+                name: 'f(x,y) = x² - y²',
+                fn: (x, y) => x*x - y*y,
+                fx: (x, y) => 2*x,
+                fy: (x, y) => -2*y,
+                interpretation: (x, y, f, fx, fy, mag) => `Silla: f=${f.toFixed(3)}, sube en x pero baja en y.`
+            },
+            f3: {
+                name: 'f(x,y) = sin(x)·cos(y)',
+                fn: (x, y) => Math.sin(x) * Math.cos(y),
+                fx: (x, y) => Math.cos(x) * Math.cos(y),
+                fy: (x, y) => -Math.sin(x) * Math.sin(y),
+                interpretation: (x, y, f, fx, fy, mag) => `Onda 2D: f=${f.toFixed(3)}, oscilaciones en dos direcciones.`
+            },
+            f4: {
+                name: 'f(x,y) = e^(-x²-y²)',
+                fn: (x, y) => Math.exp(-x*x - y*y),
+                fx: (x, y) => -2*x * Math.exp(-x*x - y*y),
+                fy: (x, y) => -2*y * Math.exp(-x*x - y*y),
+                interpretation: (x, y, f, fx, fy, mag) => `Gaussiana: f=${f.toFixed(3)}, máximo en origen, cae hacia los lados.`
+            },
+            f5: {
+                name: 'f(x,y) = ln(x²+y²)',
+                fn: (x, y) => {
+                    const r2 = x*x + y*y;
+                    return r2 > 0.01 ? Math.log(r2) : Math.log(0.01);
+                },
+                fx: (x, y) => {
+                    const r2 = x*x + y*y;
+                    return r2 > 0.01 ? 2*x / r2 : 0;
+                },
+                fy: (x, y) => {
+                    const r2 = x*x + y*y;
+                    return r2 > 0.01 ? 2*y / r2 : 0;
+                },
+                interpretation: (x, y, f, fx, fy, mag) => `Log radial: f=${f.toFixed(3)}, singularidad en origen, crece logarítmicamente.`
+            },
+            f6: {
+                name: 'f(x,y) = xy',
+                fn: (x, y) => x*y,
+                fx: (x, y) => y,
+                fy: (x, y) => x,
+                interpretation: (x, y, f, fx, fy, mag) => `Silla hiperbólica: f=${f.toFixed(3)}, simétrica respecto al origen.`
+            },
+            f7: {
+                name: 'f(x,y) = 1/(1+x²+y²)',
+                fn: (x, y) => 1 / (1 + x*x + y*y),
+                fx: (x, y) => -2*x / Math.pow(1 + x*x + y*y, 2),
+                fy: (x, y) => -2*y / Math.pow(1 + x*x + y*y, 2),
+                interpretation: (x, y, f, fx, fy, mag) => `Meseta: f=${f.toFixed(3)}, decae suavemente desde pico central.`
+            }
+        };
+
+        function updateCalculator() {
+            const funcId = document.getElementById('functionSelect').value;
+            const func = functions[funcId];
+            const x = parseFloat(document.getElementById('xValue').value);
+            const y = parseFloat(document.getElementById('yValue').value);
+
+            // Calculate values
+            const f = func.fn(x, y);
+            const fx = func.fx(x, y);
+            const fy = func.fy(x, y);
+            const magnitude = Math.sqrt(fx*fx + fy*fy);
+
+            // Update results
+            document.getElementById('functionValue').textContent = isFinite(f) ? f.toFixed(4) : 'Indefinido';
+            document.getElementById('derivativeX').textContent = isFinite(fx) ? fx.toFixed(4) : '—';
+            document.getElementById('derivativeY').textContent = isFinite(fy) ? fy.toFixed(4) : '—';
+            document.getElementById('gradientMagnitude').textContent = isFinite(magnitude) ? magnitude.toFixed(4) : '—';
+
+            // Interpretation
+            const interp = func.interpretation(x, y, f, fx, fy, magnitude);
+            document.getElementById('interpretation').textContent = interp;
+            document.getElementById('interpretationBox').style.display = 'block';
+
+            // Generate 3D plot
+            generate3DPlot(func, x, y);
+
+            // Generate contour plot
+            generateContourPlot(func, x, y, fx, fy);
+
+            // Generate cross-section plots
+            generateCrossSections(func, x, y);
+        }
+
+        function generate3DPlot(func, x, y) {
+            const range = 4;
+            const step = 0.3;
+            let X = [], Y = [], Z = [];
+
+            for (let xi = -range; xi <= range; xi += step) {
+                let row_x = [];
+                let row_y = [];
+                let row_z = [];
+                for (let yi = -range; yi <= range; yi += step) {
+                    const z = func.fn(xi, yi);
+                    if (isFinite(z) && z < 100 && z > -100) {
+                        row_x.push(xi);
+                        row_y.push(yi);
+                        row_z.push(z);
+                    }
+                }
+                if (row_z.length > 0) {
+                    X.push(row_x);
+                    Y.push(row_y);
+                    Z.push(row_z);
+                }
+            }
+
+            const trace1 = {
+                x: X,
+                y: Y,
+                z: Z,
+                type: 'surface',
+                colorscale: 'Viridis',
+                showscale: true
+            };
+
+            const trace2 = {
+                x: [x],
+                y: [y],
+                z: [func.fn(x, y)],
+                mode: 'markers',
+                marker: { size: 10, color: 'red' },
+                name: 'Punto actual',
+                type: 'scatter3d'
+            };
+
+            const data = [trace1, trace2];
+            const layout = {
+                title: func.name,
+                autosize: true,
+                margin: { l: 0, r: 0, b: 0, t: 40 },
+                scene: {
+                    xaxis: { title: 'x' },
+                    yaxis: { title: 'y' },
+                    zaxis: { title: 'z' }
+                }
+            };
+
+            Plotly.newPlot('plot3D', data, layout, { responsive: true });
+        }
+
+        function generateContourPlot(func, x, y, fx, fy) {
+            const range = 4;
+            const step = 0.2;
+            let X = [], Y = [], Z = [];
+
+            for (let xi = -range; xi <= range; xi += step) {
+                let row_x = [];
+                let row_y = [];
+                let row_z = [];
+                for (let yi = -range; yi <= range; yi += step) {
+                    const z = func.fn(xi, yi);
+                    if (isFinite(z)) {
+                        row_x.push(xi);
+                        row_y.push(yi);
+                        row_z.push(z);
+                    }
+                }
+                if (row_z.length > 0) {
+                    X.push(row_x);
+                    Y.push(row_y);
+                    Z.push(row_z);
+                }
+            }
+
+            const trace1 = {
+                x: X,
+                y: Y,
+                z: Z,
+                type: 'contour',
+                colorscale: 'Viridis',
+                showscale: true,
+                name: 'Curvas de nivel'
+            };
+
+            // Gradient vector
+            const scale = 0.5;
+            const trace2 = {
+                x: [x, x + fx*scale],
+                y: [y, y + fy*scale],
+                mode: 'lines+markers',
+                line: { color: 'red', width: 3 },
+                marker: { size: 8 },
+                name: '∇f (Gradiente)',
+                type: 'scatter'
+            };
+
+            const data = [trace1, trace2];
+            const layout = {
+                title: 'Curvas de Nivel y Gradiente',
+                xaxis: { title: 'x', scaleanchor: 'y', scaleratio: 1 },
+                yaxis: { title: 'y' },
+                autosize: true,
+                margin: { l: 50, r: 50, b: 50, t: 50 }
+            };
+
+            Plotly.newPlot('plotContour', data, layout, { responsive: true });
+        }
+
+        function generateCrossSections(func, x, y) {
+            const range = 4;
+            const step = 0.1;
+
+            // X-section (varying x, fixed y)
+            let x_vals = [], z_x_vals = [];
+            for (let xi = -range; xi <= range; xi += step) {
+                const z = func.fn(xi, y);
+                if (isFinite(z) && z < 100 && z > -100) {
+                    x_vals.push(xi);
+                    z_x_vals.push(z);
+                }
+            }
+
+            const traceX = {
+                x: x_vals,
+                y: z_x_vals,
+                mode: 'lines+markers',
+                name: 'f(x, y=' + y.toFixed(2) + ')',
+                line: { color: '#0284c7', width: 2 },
+                marker: { size: 4 }
+            };
+
+            const currentZ_X = func.fn(x, y);
+            const markerX = {
+                x: [x],
+                y: [currentZ_X],
+                mode: 'markers',
+                marker: { size: 10, color: 'red' },
+                name: 'Punto actual',
+                showlegend: false
+            };
+
+            const dataX = [traceX, markerX];
+            const layoutX = {
+                title: 'Sección en dirección X (y = ' + y.toFixed(2) + ')',
+                xaxis: { title: 'x' },
+                yaxis: { title: 'z' },
+                autosize: true,
+                margin: { l: 50, r: 30, b: 50, t: 50 }
+            };
+
+            Plotly.newPlot('plotXSection', dataX, layoutX, { responsive: true });
+
+            // Y-section (varying y, fixed x)
+            let y_vals = [], z_y_vals = [];
+            for (let yi = -range; yi <= range; yi += step) {
+                const z = func.fn(x, yi);
+                if (isFinite(z) && z < 100 && z > -100) {
+                    y_vals.push(yi);
+                    z_y_vals.push(z);
+                }
+            }
+
+            const traceY = {
+                x: y_vals,
+                y: z_y_vals,
+                mode: 'lines+markers',
+                name: 'f(x=' + x.toFixed(2) + ', y)',
+                line: { color: '#f59e0b', width: 2 },
+                marker: { size: 4 }
+            };
+
+            const currentZ_Y = func.fn(x, y);
+            const markerY = {
+                x: [y],
+                y: [currentZ_Y],
+                mode: 'markers',
+                marker: { size: 10, color: 'red' },
+                name: 'Punto actual',
+                showlegend: false
+            };
+
+            const dataY = [traceY, markerY];
+            const layoutY = {
+                title: 'Sección en dirección Y (x = ' + x.toFixed(2) + ')',
+                xaxis: { title: 'y' },
+                yaxis: { title: 'z' },
+                autosize: true,
+                margin: { l: 50, r: 30, b: 50, t: 50 }
+            };
+
+            Plotly.newPlot('plotYSection', dataY, layoutY, { responsive: true });
+        }
+
+        // Initialize calculator on load
+        window.addEventListener('load', () => {
+            updateCalculator();
+        });
+    </script>
+</body>
+</html>
